@@ -1,0 +1,58 @@
+table f_meta
+	lineageTag: eeed2cc6-361f-4297-bde6-324b2db7ecd2
+
+	column Mês
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2b08619a-40f0-456c-8ed7-e46def7faa67
+		summarizeBy: none
+		sourceColumn: Mês
+
+		variation Variação
+			isDefault
+			relationship: 7e565ac8-cef2-479a-9e7f-04393a681780
+			defaultHierarchy: LocalDateTable_5a319df0-668b-4a34-8d58-2f27cd5f3609.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c022cdd-4098-4869-9dc9-554a2d03b0de
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Faturamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: fa58e5f9-1d7a-49de-98f8-f8dbc147556a
+		summarizeBy: sum
+		sourceColumn: Meta Faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Atendimentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9684146d-f4b8-4fa8-b641-09d508633758
+		summarizeBy: sum
+		sourceColumn: Meta Atendimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_meta = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\audit\OneDrive\Documentos\Coral - Setor Auditoria\Planejamento e Projetos\Compras\Saneamento de Produtos\Python\workshop_Powerbi_IA\02.Dataset\f_meta.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
