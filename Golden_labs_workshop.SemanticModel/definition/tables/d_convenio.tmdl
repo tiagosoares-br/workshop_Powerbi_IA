@@ -1,0 +1,121 @@
+table d_convenio
+	lineageTag: cbe49fda-9542-4926-863d-8f35fa6887bf
+
+	column 'ID Convênio'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cb1acbf-4ce4-44dd-afa5-69744340697c
+		summarizeBy: none
+		sourceColumn: ID Convênio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Convênio
+		dataType: string
+		lineageTag: 7db94152-bec0-4626-bfba-7c46b2123c17
+		summarizeBy: none
+		sourceColumn: Convênio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operadora
+		dataType: string
+		lineageTag: 8df80644-e992-4910-b9b0-f7a52b680037
+		summarizeBy: none
+		sourceColumn: Operadora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modalidade ANS'
+		dataType: string
+		lineageTag: 26f05fd0-f6eb-4e44-8c0f-f6db24267fe6
+		summarizeBy: none
+		sourceColumn: Modalidade ANS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoria do Plano'
+		dataType: string
+		lineageTag: a6ae4fc8-5002-4cb0-9c71-05720f0121fe
+		summarizeBy: none
+		sourceColumn: Categoria do Plano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abrangência
+		dataType: string
+		lineageTag: a630bcb7-546f-44df-b6e7-ac88ade1b13d
+		summarizeBy: none
+		sourceColumn: Abrangência
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo de Pagamento (dias)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96acce39-5383-45be-b838-33bf63c685e8
+		summarizeBy: sum
+		sourceColumn: Prazo de Pagamento (dias)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exige Autorização Prévia'
+		dataType: string
+		lineageTag: 9c9c0876-f43b-472b-aff9-ae3173444dc5
+		summarizeBy: none
+		sourceColumn: Exige Autorização Prévia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do Contrato'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c851136e-dee3-4fb2-b7f5-47ebaa5a4d5c
+		summarizeBy: none
+		sourceColumn: Início do Contrato
+
+		variation Variation
+			isDefault
+			relationship: e6f193a4-0f7a-42cb-a70c-f92a2ea2cee6
+			defaultHierarchy: LocalDateTable_760f6fcf-f637-4526-bc12-cb4f1e8723d9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fim do Contrato'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33c72874-df64-4c09-af22-9c379a6a1707
+		summarizeBy: none
+		sourceColumn: Fim do Contrato
+
+		variation Variation
+			isDefault
+			relationship: 3577aef8-94e8-4775-9389-1a12ccaf8a9f
+			defaultHierarchy: LocalDateTable_ac96a4a1-b260-4851-ad55-a5ee611577b8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: bd9374a8-0c6a-4cb2-8e40-a84a91a70e50
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_convenio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\d_convenio.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID Convênio", Int64.Type}, {"Convênio", type text}, {"Operadora", type text}, {"Modalidade ANS", type text}, {"Categoria do Plano", type text}, {"Abrangência", type text}, {"Prazo de Pagamento (dias)", Int64.Type}, {"Exige Autorização Prévia", type text}, {"Início do Contrato", type date}, {"Fim do Contrato", type date}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

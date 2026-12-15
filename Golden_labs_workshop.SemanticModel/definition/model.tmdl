@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["d_convenio","d_paciente","d_procedimento","d_recepcionista","d_unidade","f_atendimento","f_meta","feriados_rj"]
+
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+
+ref table d_convenio
+ref table DateTableTemplate_1f0d98f4-c7d4-43f0-b412-18a5cedac201
+ref table LocalDateTable_760f6fcf-f637-4526-bc12-cb4f1e8723d9
+ref table LocalDateTable_ac96a4a1-b260-4851-ad55-a5ee611577b8
+ref table d_paciente
+ref table LocalDateTable_b9f4de83-ba96-4ec3-986a-f8db43a00dbd
+ref table d_procedimento
+ref table d_recepcionista
+ref table LocalDateTable_6e09534d-3e2c-4073-b771-e97795c2a456
+ref table LocalDateTable_b69c1b14-4ab1-4d83-af03-3d8987335a03
+ref table d_unidade
+ref table LocalDateTable_7abbeabf-5da7-4556-8009-1582e1bdb11b
+ref table f_atendimento
+ref table LocalDateTable_9234af20-39d6-4037-aacf-2770284f3648
+ref table LocalDateTable_640fad22-5ff7-48d3-9b05-9100e9607386
+ref table f_meta
+ref table LocalDateTable_bdf3879b-86e7-4c9a-bafb-b4501eccf4a2
+ref table feriados_rj
+ref table LocalDateTable_a484bad5-47d6-457e-a3ae-0282db30617d
+
+ref cultureInfo en-US
+

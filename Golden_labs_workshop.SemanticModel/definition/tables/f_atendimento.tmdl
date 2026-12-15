@@ -1,0 +1,113 @@
+table f_atendimento
+	lineageTag: 3f804fd1-e646-41ac-9536-3d1f1f51f9d2
+
+	column 'Data/Hora Atendimento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a182d7a2-a97d-41f1-beed-ef513f0abc7e
+		summarizeBy: none
+		sourceColumn: Data/Hora Atendimento
+
+		variation Variation
+			isDefault
+			relationship: 0515699c-89aa-452d-ad4b-f0e54ec0b688
+			defaultHierarchy: LocalDateTable_9234af20-39d6-4037-aacf-2770284f3648.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Atendimento'
+		dataType: string
+		lineageTag: 56c8052d-b3a9-45fa-9d6e-3a11d7472d1e
+		summarizeBy: none
+		sourceColumn: ID Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Paciente'
+		dataType: string
+		lineageTag: 7d387f05-5b9c-428c-8133-9a3d7829baef
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 60c4e147-ceb4-4add-8204-396af4d7d168
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Recepcionista'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd6de6a8-24d0-449d-a905-f1e25973f5a1
+		summarizeBy: none
+		sourceColumn: ID Recepcionista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Convênio'
+		dataType: int64
+		formatString: 0
+		lineageTag: eaf32ee1-23c3-4300-b75f-630df7beb19a
+		summarizeBy: none
+		sourceColumn: ID Convênio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Procedimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: e28464e1-498c-43be-b848-de1f7e7afe8d
+		summarizeBy: none
+		sourceColumn: ID Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde Item'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba83f5d8-4a82-4ce2-bf72-741394b1f84c
+		summarizeBy: sum
+		sourceColumn: Qtde Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f550e41-bfd6-433b-9fe7-824baa9e7243
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data/Hora Liberação'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d994953a-bdae-4876-b1ca-0118761bd111
+		summarizeBy: none
+		sourceColumn: Data/Hora Liberação
+
+		variation Variation
+			isDefault
+			relationship: 8a946fee-747a-490f-8521-276314a1822f
+			defaultHierarchy: LocalDateTable_640fad22-5ff7-48d3-9b05-9100e9607386.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_atendimento = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Int64.Type}, {"Data/Hora Liberação", type datetime}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

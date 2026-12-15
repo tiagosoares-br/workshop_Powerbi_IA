@@ -1,0 +1,58 @@
+table f_meta
+	lineageTag: 44a6b724-ebee-4955-8b4e-28e9179b314d
+
+	column Mês
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7063cad7-556e-4fbe-b3fb-1de5d05cd407
+		summarizeBy: none
+		sourceColumn: Mês
+
+		variation Variation
+			isDefault
+			relationship: b75a9d10-e014-4f7d-8ac3-021864adcfde
+			defaultHierarchy: LocalDateTable_bdf3879b-86e7-4c9a-bafb-b4501eccf4a2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: fffd51b2-5255-4aba-a9ea-2bcce399cf97
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Faturamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 00d2ed46-f596-4b9f-b444-f410662f6fbb
+		summarizeBy: sum
+		sourceColumn: Meta Faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Atendimentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0208300e-8eac-4fe6-b15f-bf364a1669c4
+		summarizeBy: sum
+		sourceColumn: Meta Atendimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_meta = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\f_meta.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
