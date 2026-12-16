@@ -96,7 +96,7 @@ table d_procedimento
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\d_procedimento.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Caminho&"d_procedimento.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", Int64.Type}, {"Status", type text}})
 				in

@@ -85,7 +85,7 @@ table d_recepcionista
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\d_recepcionista.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Caminho&"d_recepcionista.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID Recepcionista", Int64.Type}, {"Recepcionista", type text}, {"Sexo", type text}, {"Cargo", type text}, {"ID Unidade", Int64.Type}, {"Turno", type text}, {"Data de Admissão", type date}, {"Data de Desligamento", type date}, {"Status", type text}})
 				in

@@ -43,7 +43,7 @@ table f_meta
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\f_meta.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Caminho&"f_meta.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}})
 				in

@@ -93,7 +93,7 @@ table f_atendimento
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Caminho&"f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Int64.Type}, {"Data/Hora Liberação", type datetime}})
 				in

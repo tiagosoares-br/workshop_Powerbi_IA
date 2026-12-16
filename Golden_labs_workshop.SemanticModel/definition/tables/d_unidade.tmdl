@@ -73,7 +73,7 @@ table d_unidade
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\d_unidade.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Caminho&"d_unidade.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}})
 				in

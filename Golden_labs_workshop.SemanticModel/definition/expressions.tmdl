@@ -1,0 +1,9 @@
+expression Caminho =
+		let
+		    Fonte = "C:\Users\audit\OneDrive\Documentos\VSCode\workshop_Powerbi_IA\02.Dataset\" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+		in
+		    Fonte
+	lineageTag: 47745eaf-c544-469f-9443-3028fbd73597
+
+	annotation PBI_ResultType = Text
+
