@@ -1,0 +1,88 @@
+table d_unidade
+	lineageTag: 2185d170-7189-4a64-a068-f661ffadf135
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ff26018-d5b4-448b-a8ee-4278b7ca6ca8
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: cbb942cc-9f56-4c3d-90fd-3a4643fcc1e1
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: e5a1147d-c190-49a0-a3a9-772656e6646d
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: fb99581d-23ff-4fbf-abd1-2f851441da9a
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: c73fa50e-5637-44f1-9fbd-cf91b1f8db28
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 9099b6bb-ae3d-46cb-bbfd-64ada327b518
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Inauguração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef9ae070-9e4d-470e-a713-6607dede3fcc
+		summarizeBy: none
+		sourceColumn: Data de Inauguração
+
+		variation Variação
+			isDefault
+			relationship: 4b44419d-8673-4040-b176-f111eec46ace
+			defaultHierarchy: LocalDateTable_164703fb-b440-4c1e-a3df-b9432e0d10ca.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 2ae8c535-fbe2-4a51-8f77-4f7e395ef252
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_unidade = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\audit\OneDrive\Documentos\Coral - Setor Auditoria\Planejamento e Projetos\Compras\Saneamento de Produtos\Python\workshop_Powerbi_IA\02.Dataset\d_unidade.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

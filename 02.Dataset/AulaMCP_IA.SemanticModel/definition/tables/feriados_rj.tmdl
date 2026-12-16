@@ -1,0 +1,47 @@
+table feriados_rj
+	lineageTag: 157efda2-e652-4a7a-8b0a-80bc1d9f7dad
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f7335919-19e7-4ddf-9ef2-156b6b86fd09
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variação
+			isDefault
+			relationship: 702e9b46-fe1e-4769-b71d-4d47b202966d
+			defaultHierarchy: LocalDateTable_39f1a5c2-0ff0-4953-babe-c94515e73e9b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Feriado
+		dataType: string
+		lineageTag: ff6c117b-adc7-4621-886a-93a5cb5da93d
+		summarizeBy: none
+		sourceColumn: Feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abrangência
+		dataType: string
+		lineageTag: fe05c675-63d4-4bef-aee3-444b0f169713
+		summarizeBy: none
+		sourceColumn: Abrangência
+
+		annotation SummarizationSetBy = Automatic
+
+	partition feriados_rj = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Users\audit\OneDrive\Documentos\Coral - Setor Auditoria\Planejamento e Projetos\Compras\Saneamento de Produtos\Python\workshop_Powerbi_IA\02.Dataset\feriados_rj.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"Data", type date}, {"Feriado", type text}, {"Abrangência", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

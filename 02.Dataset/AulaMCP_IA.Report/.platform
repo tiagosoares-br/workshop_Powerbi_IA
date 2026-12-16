@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AulaMCP_IA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "653f69aa-40a9-4e62-b8a2-50408175be54"
+  }
+}
